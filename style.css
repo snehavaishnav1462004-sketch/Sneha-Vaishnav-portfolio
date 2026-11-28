@@ -1,0 +1,93 @@
+:root{--ink:#14213d;--paper:#eef3fa;--card:#fff;--gold:#f2a900;--teal:#146c60;--soft:#4c5a78}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:20}
+
+.nav{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(16px,calc((100% - 1000px)/2));flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.2rem;text-decoration:none}
+.nav nav{display:flex;gap:18px;overflow-x:auto;max-width:100%;padding:3px}
+.nav nav a{text-decoration:none;white-space:nowrap;opacity:.85;border-bottom:2px solid transparent}
+.nav nav a:hover,.nav nav a.active{opacity:1;border-color:var(--gold)}
+
+.hero{background:var(--ink);color:#fff;max-width:none;padding:48px 16px 72px}
+.hero-in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:56px}
+.seal{position:relative;width:300px;height:300px;flex:none;animation:stamp .9s cubic-bezier(.2,1.4,.4,1) both}
+.seal svg{position:absolute;inset:0;animation:spin 28s linear infinite}
+.seal text{fill:var(--gold);font:600 14px Figtree,sans-serif}
+.avatar{position:absolute;inset:40px;border-radius:50%;border:5px solid var(--gold);background:#23345c;overflow:hidden;display:grid;place-items:center;font:800 4rem "Bricolage Grotesque",sans-serif}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-text>*{animation:rise .7s ease both}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;animation-delay:.2s;overflow-wrap:anywhere}
+.role{font-size:1.4rem;color:var(--gold);min-height:2.3rem;animation-delay:.35s}
+.role i{display:inline-block;width:2px;height:1.2em;background:currentColor;vertical-align:middle;margin-left:4px;animation:blink 1s steps(1) infinite}
+#intro{max-width:46ch;animation-delay:.5s}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;animation-delay:.65s}
+.btn{background:var(--gold);color:var(--ink);padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--gold);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:none;color:#fff}
+
+section:not(.hero){max-width:1032px;margin:auto;padding:64px 16px 8px}
+h2{font-size:2.2rem;font-weight:800;margin-bottom:16px}
+h3{margin:28px 0 12px;font-size:1.15rem}
+.lead{max-width:62ch;font-size:1.1rem}
+.note{color:var(--soft);margin:-8px 0 20px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:var(--card);border:1px solid #cdd8ea;border-radius:99px;padding:6px 16px;transition:.25s}
+.chips li:hover{background:var(--ink);color:#fff;transform:rotate(-3deg)}
+
+.timeline{list-style:none;position:relative;padding-left:32px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--teal);transform-origin:top;transition:transform 1.4s ease}
+.js .timeline::before{transform:scaleY(0)}
+.js .show .timeline::before{transform:scaleY(1)}
+.timeline li{position:relative;margin-bottom:28px}
+.timeline li::before{content:"";position:absolute;left:-32px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--gold);border:3px solid var(--paper)}
+.timeline p{color:var(--soft)}
+.timeline strong{color:var(--teal)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.doc{font:inherit;color:inherit;text-align:left;text-decoration:none;background:var(--card);border:0;border-radius:8px;padding:10px;cursor:pointer;box-shadow:0 6px 18px #14213d1f;transition:transform .3s,box-shadow .3s}
+.doc:hover,.doc:focus-visible{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 18px 32px #14213d38}
+.thumb{display:grid;place-items:center;aspect-ratio:3/4;background:#dfe7f4;border-radius:4px;overflow:hidden;text-align:center;color:var(--soft);padding:0;position:relative}
+.wide .thumb{aspect-ratio:4/3}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.thumb span{padding:12px;overflow-wrap:anywhere}
+.doc b,.doc small{display:block;margin-top:8px}
+.doc small{color:var(--soft);margin-top:0}
+
+.contact{list-style:none;display:grid;gap:10px;font-size:1.1rem;overflow-wrap:anywhere}
+.contact a{color:var(--teal);font-weight:600}
+footer{margin-top:64px;background:var(--ink);color:#fff;text-align:center;padding:24px 16px}
+
+dialog{margin:auto;border:0;border-radius:10px;padding:14px;max-width:94vw;max-height:94vh;text-align:center}
+dialog[open]{animation:zoom .3s ease}
+dialog::backdrop{background:#0a1226e0}
+dialog img{display:block;margin:10px auto;max-width:100%;max-height:74vh}
+#close{display:block;margin-left:auto;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font:inherit}
+
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
+.js .reveal.show{opacity:1;transform:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.5) rotate(-25deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes zoom{from{opacity:0;transform:scale(.85)}}
+
+@media (max-width:760px){
+  .hero-in{flex-direction:column;text-align:center;gap:28px}
+  .seal{width:250px;height:250px}
+  .actions{justify-content:center}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .grid.wide{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .js .timeline::before{transform:none}
+}

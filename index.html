@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sneha Vaishnav | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="progress"></div>
+
+  <header class="nav">
+    <a href="#home" class="brand" id="brand">Portfolio</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#marksheets">Marksheets</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-in">
+        <div class="seal">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs>
+            <text><textPath href="#ring" textLength="536">Education . Marksheets . Certificates . Skills .</textPath></text>
+          </svg>
+          <div class="avatar"><span id="initials"></span><img id="photo" alt=""></div>
+        </div>
+        <div class="hero-text">
+          <h1 id="name"></h1>
+          <p class="role"><span id="typed"></span><i aria-hidden="true"></i></p>
+          <p id="intro"></p>
+          <div class="actions">
+            <a class="btn" href="#marksheets">View my documents</a>
+            <a class="btn ghost" id="resume" target="_blank" rel="noopener" hidden>Download resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2>About me</h2>
+      <p id="aboutText" class="lead"></p>
+      <h3>Skills</h3>
+      <ul id="skills" class="chips"></ul>
+      <h3>Languages</h3>
+      <ul id="languages" class="chips"></ul>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2>Education</h2>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <section id="marksheets" class="reveal">
+      <h2>Marksheets</h2>
+      <p class="note">Tap a document to open it.</p>
+      <div id="marksheetGrid" class="grid"></div>
+    </section>
+
+    <section id="certificates" class="reveal">
+      <h2>Certificates</h2>
+      <p class="note">Tap a certificate to open it.</p>
+      <div id="certificateGrid" class="grid wide"></div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <ul id="contactList" class="contact"></ul>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <dialog id="viewer" aria-label="Document viewer">
+    <button id="close" type="button">Close</button>
+    <img id="viewerImg" alt="">
+    <p id="viewerTitle"></p>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
